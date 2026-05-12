@@ -1,0 +1,66 @@
+📦 Docker, Celery, RabbitMQ va Redis integratsiyasi
+
+📌 Asosiy komponentlar va ularning vazifalari
+Docker
+
+Joylashuvi: Dockerfile
+Vazifasi:
+Loyihaning ishga tushish muhiti (environment)ni yaratadi.
+Python versiyasi, kerakli kutubxonalar va ishchi katalog shu yerda belgilanadi.
+
+👉 Natija: loyiha har qanday serverda bir xil muhitda ishlaydi.
+
+Docker Compose
+
+Joylashuvi: docker-compose.yml
+Vazifasi:
+
+Barcha servislarni (Django, Redis, RabbitMQ, Celery) bitta tizim sifatida boshqaradi.
+
+👉 Har bir servis alohida container bo‘lib ishlaydi va ular bitta network orqali bog‘lanadi.
+
+Celery
+
+Joylashuvi:
+
+config/celery.py
+products/tasks.py
+config/settings.py
+
+Vazifasi:
+Fon (background) vazifalarni bajaradi.
+
+celery.py → Celery konfiguratsiyasi va ishga tushirish
+tasks.py → bajariladigan vazifalar
+settings.py → broker va backend sozlamalari
+
+Misollar:
+
+Telegram xabar yuborish
+Email jo‘natish
+To‘lovlarni tekshirish
+RabbitMQ
+
+Joylashuvi:
+
+docker-compose.yml
+config/settings.py
+.env
+
+Vazifasi:
+Message broker (navbat tizimi).
+
+👉 Django yuborgan vazifalarni navbatga qo‘yadi, Celery esa ularni olib bajaradi.
+
+Redis
+
+Joylashuvi:
+
+docker-compose.yml
+config/settings.py
+.env
+
+Vazifasi:
+Result backend sifatida ishlaydi.
+
+👉 Vazifa natijalari (success/failure, response) Redis’da saqlanadi.
