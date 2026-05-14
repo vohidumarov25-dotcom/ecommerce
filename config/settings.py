@@ -98,7 +98,7 @@ DATABASES = {
         'NAME': os.environ.get('DB_NAME', 'shop_db'),
         'USER': os.environ.get('DB_USER', 'postgres'),
         'PASSWORD': os.environ.get('DB_PASSWORD', '0506'),
-        'HOST': os.environ.get('DB_HOST', 'db'),        # 🔁 DB_HOST dan o‘qiydi, default 'db'
+        'HOST': os.environ.get('HOST', '127.0.0.1'),        # 🔁 DB_HOST dan o‘qiydi, default 'db'
         'PORT': os.environ.get('DB_PORT', '5432'),
     }
 }
